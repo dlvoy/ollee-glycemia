@@ -1170,6 +1170,8 @@ private fun arePermissionsGranted(context: Context): Boolean {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         perms.add(Manifest.permission.BLUETOOTH_CONNECT)
         perms.add(Manifest.permission.BLUETOOTH_SCAN)
+    } else {
+        perms.add(Manifest.permission.ACCESS_FINE_LOCATION)
     }
 
     if (Build.VERSION.SDK_INT >= 34) {

@@ -100,12 +100,18 @@ fun SettingsScreen(onBack: () -> Unit) {
         }
     }
 
-    val perms = listOf(
-        Manifest.permission.BLUETOOTH_CONNECT,
-        Manifest.permission.BLUETOOTH_SCAN,
-        Manifest.permission.POST_NOTIFICATIONS,
-        Manifest.permission.MANAGE_EXTERNAL_STORAGE
-    )
+    val perms = buildList {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            add(Manifest.permission.BLUETOOTH_CONNECT)
+            add(Manifest.permission.BLUETOOTH_SCAN)
+        } else {
+            add(Manifest.permission.ACCESS_FINE_LOCATION)
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            add(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        add(Manifest.permission.MANAGE_EXTERNAL_STORAGE)
+    }
 
     val allPermissionsGranted = perms.all { perm ->
         ContextCompat.checkSelfPermission(context, perm) == PackageManager.PERMISSION_GRANTED
